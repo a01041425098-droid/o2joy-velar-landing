@@ -81,16 +81,17 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
 .reveal.in{opacity:1;transform:none}
 
 /* ---------- 01 hero ---------- */
-.hero{background:var(--deep);color:#f2ede3;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.hero-copy{text-align:center;padding:clamp(7.5rem,16vh,10rem) var(--pad) clamp(2rem,4vh,3rem)}
-.hero h1{font-weight:200;font-size:clamp(2.55rem,6.6vw,5.8rem);letter-spacing:-.02em;line-height:1.14;margin-top:clamp(1.4rem,3vh,2rem)}
+.hero{background:var(--deep);color:#f2ede3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero-copy{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(5.6rem,13vh,9rem) var(--pad) clamp(1.4rem,3vh,2.4rem);padding:clamp(5.6rem,13svh,9rem) var(--pad) clamp(1.4rem,3svh,2.4rem)}
+.hero h1{font-weight:200;font-size:clamp(2.4rem,6.6vw,5.8rem);letter-spacing:-.02em;line-height:1.14;margin-top:clamp(1.1rem,2.4vh,2rem);margin-top:clamp(1.1rem,2.4svh,2rem);text-wrap:balance}
 .hero .sub{color:#d6cfc0}
-.hero-media{margin-top:auto;width:100%}
-.hero-media picture{display:block}
+.hero-copy .rule{height:clamp(1.8rem,4vh,2.8rem);height:clamp(1.8rem,4svh,2.8rem);margin:clamp(1.1rem,2.6vh,1.8rem) auto;margin:clamp(1.1rem,2.6svh,1.8rem) auto}
+.hero-media{margin:0;width:100%;flex:0 0 auto}
+.hero-media picture{display:block;width:100%}
 .hero-media img{
-  width:100%;height:clamp(300px,44vh,470px);object-fit:cover;object-position:50% 80%;
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 15%);
-  mask-image:linear-gradient(to bottom, transparent 0%, #000 15%);
+  width:100%;height:clamp(220px,30vh,440px);height:clamp(220px,min(30svh,110vw),440px);object-fit:cover;object-position:50% 80%;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 14%);
+  mask-image:linear-gradient(to bottom, transparent 0%, #000 14%);
   filter:saturate(.96) brightness(.97) contrast(1.02);
 }
 
@@ -99,24 +100,30 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
 .viewer-head{padding-top:clamp(4.5rem,10vh,7.5rem);padding-bottom:clamp(1.8rem,4vh,2.8rem)}
 .viewer-head h2{font-weight:200;font-size:clamp(1.7rem,3.4vw,2.9rem);letter-spacing:.01em;margin-top:1.1rem;color:#f2ede3}
 .gallery{position:relative;background:linear-gradient(180deg,#21201d 0%,#1a1917 100%);border-top:1px solid rgba(243,239,232,.09);border-bottom:1px solid rgba(243,239,232,.09)}
-.gallery-stage{position:relative;height:clamp(400px,62vh,660px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
-.gallery-stage:active{cursor:grabbing}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(1.6rem,4vh,2.8rem) clamp(3.2rem,7vw,5.5rem) clamp(2.8rem,6vh,3.6rem);opacity:0;will-change:opacity,transform}
-.slide:first-child{opacity:1}
-.slide img{width:100%;height:100%;object-fit:contain;filter:saturate(.93) contrast(1.01);pointer-events:none}
-.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:44px;height:44px;border:1px solid rgba(243,239,232,.2);border-radius:50%;background:rgba(24,23,21,.5);color:#f2ede3;font:inherit;font-size:1.15rem;font-weight:200;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
-.gallery-arrow:hover{background:rgba(243,239,232,.14);border-color:rgba(243,239,232,.5)}
-.gallery-arrow.prev{left:clamp(.6rem,1.8vw,1.4rem)}
-.gallery-arrow.next{right:clamp(.6rem,1.8vw,1.4rem)}
-.gallery-arrow:focus-visible,.dot:focus-visible{outline:1px solid rgba(243,239,232,.8);outline-offset:3px}
-.gallery-meta{position:absolute;left:clamp(1.2rem,4vw,3rem);right:clamp(1.2rem,4vw,3rem);bottom:clamp(.8rem,2.4vh,1.4rem);z-index:20;display:flex;align-items:baseline;gap:.5rem;pointer-events:none;font-size:.66rem;letter-spacing:.2em;color:#8e887b}
+.gallery-stage{position:relative;height:clamp(320px,54vh,620px);height:clamp(320px,54svh,620px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;perspective:1100px;-webkit-tap-highlight-color:transparent}
+.gallery-stage.is-dragging{cursor:grabbing}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(1.3rem,3.2vh,2.6rem) clamp(2.9rem,7vw,5.5rem) clamp(2.7rem,5vh,3.6rem);padding:clamp(1.3rem,3.2svh,2.6rem) clamp(2.9rem,7vw,5.5rem) clamp(2.7rem,5svh,3.6rem);opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity;transform-style:preserve-3d;backface-visibility:hidden}
+.slide.is-active{opacity:1;visibility:visible}
+.slide img{width:100%;height:100%;object-fit:contain;filter:saturate(.93) contrast(1.01);pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:40;width:46px;height:46px;border:1px solid rgba(243,239,232,.3);border-radius:50%;background:rgba(24,23,21,.58);color:#f2ede3;font:inherit;font-size:1.25rem;font-weight:200;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+.gallery-arrow:hover{background:rgba(243,239,232,.16);border-color:rgba(243,239,232,.6)}
+.gallery-arrow:active{transform:translateY(-50%) scale(.93)}
+.gallery-arrow.prev{left:clamp(.5rem,1.7vw,1.4rem)}
+.gallery-arrow.next{right:clamp(.5rem,1.7vw,1.4rem)}
+.gallery-arrow:focus-visible,.dot:focus-visible,.gallery-toggle:focus-visible{outline:1px solid rgba(243,239,232,.8);outline-offset:3px}
+.gallery-meta{position:absolute;left:clamp(1.2rem,4vw,3rem);right:clamp(1.2rem,4vw,3rem);bottom:clamp(.8rem,2.2vh,1.4rem);bottom:clamp(.8rem,2.2svh,1.4rem);z-index:40;display:flex;align-items:baseline;gap:.45rem;pointer-events:none;font-size:.66rem;letter-spacing:.2em;color:#8e887b}
 .gallery-count{color:#f2ede3;letter-spacing:.18em}
+.gallery-count .total{color:#8e887b}
 .gallery-cap{margin-left:auto;color:#cfc8b9;letter-spacing:.12em}
-.gallery-bar{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;padding-top:1.15rem}
-.gallery-dots{display:flex;align-items:center;gap:.65rem}
-.dot{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(243,239,232,.24);cursor:pointer;transition:background .4s var(--ease),transform .4s var(--ease)}
-.dot[aria-current="true"]{background:#f2ede3;transform:scale(1.35)}
-.gallery-hint{font-size:.62rem;letter-spacing:.24em;color:#8e887b}
+.gallery-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem var(--pad) 0}
+.gallery-dots{display:flex;align-items:center;margin-left:-.5rem}
+.dot{width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(243,239,232,.28);transition:background .4s var(--ease),transform .4s var(--ease)}
+.dot[aria-current="true"]::after{background:#f2ede3;transform:scale(1.45)}
+.gallery-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:36px;padding:.3rem 1rem;border:1px solid rgba(243,239,232,.28);border-radius:999px;background:rgba(24,23,21,.35);color:#e9e3d8;font:inherit;font-size:.63rem;letter-spacing:.22em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+.gallery-toggle:hover{background:rgba(243,239,232,.12);border-color:rgba(243,239,232,.55)}
+.gallery-toggle .ico{display:inline-block;min-width:9px;text-align:center;font-size:.58rem;opacity:.9}
+.gallery-hint{margin:0;padding:.75rem var(--pad) 1rem;font-size:.62rem;letter-spacing:.22em;color:#8e887b}
 .viewer-note{font-size:.68rem;letter-spacing:.08em;color:#7f796d;padding-top:1rem}
 
 /* ---------- 02 humidity ---------- */
@@ -192,10 +199,8 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
 .quote-link:hover{opacity:.65}
 .s6-media{margin-top:clamp(4rem,9vh,6rem)}
 .s6-media img{
-  width:100%;aspect-ratio:1960/913;object-fit:cover;object-position:50% 62%;
-  filter:saturate(.78) sepia(.08) brightness(.99);
-  -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image:linear-gradient(to bottom, #000 72%, transparent 100%);
+  width:100%;height:auto;aspect-ratio:1960/913;object-fit:cover;object-position:50% 50%;
+  filter:saturate(.86) sepia(.06) brightness(.99);
 }
 
 /* ---------- 08 relocation ---------- */
@@ -264,14 +269,17 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
   .nav{padding-top:1.25rem;padding-bottom:1.25rem}
   .nav.scrolled{padding-top:.9rem;padding-bottom:.9rem}
   .brand{letter-spacing:.38em}
-  .hero-copy{padding-top:clamp(7.5rem,20vh,10rem);padding-bottom:clamp(2.2rem,5vh,3rem)}
-  .hero-media img{height:auto;aspect-ratio:4/3;object-position:50% 64%}
-  .gallery-stage{height:clamp(300px,48vh,420px)}
-  .slide{padding:1.2rem 1.2rem 2.5rem}
-  .gallery-arrow{width:36px;height:36px;font-size:1rem}
-  .gallery-arrow.prev{left:.4rem}
-  .gallery-arrow.next{right:.4rem}
-  .gallery-hint{display:none}
+  .hero .eyebrow{font-size:.58rem;letter-spacing:.3em}
+  .hero-copy{padding-top:clamp(5.4rem,12svh,7rem);padding-bottom:clamp(1.2rem,2.6svh,2rem)}
+  .hero h1{font-size:clamp(2rem,9.4vw,2.55rem)}
+  .hero-media img{height:clamp(220px,30vh,320px);height:clamp(220px,min(30svh,110vw),320px);object-position:50% 78%}
+  .gallery-stage{height:clamp(300px,50vh,430px);height:clamp(300px,50svh,430px)}
+  .slide{padding:1.1rem 3.1rem 2.5rem}
+  .gallery-arrow{width:40px;height:40px;font-size:1.1rem}
+  .gallery-arrow.prev{left:.35rem}
+  .gallery-arrow.next{right:.35rem}
+  .gallery-meta{left:1rem;right:1rem;bottom:.7rem}
+  .gallery-hint{font-size:.58rem;letter-spacing:.16em;text-align:center}
   .s2 .img-wide{margin-top:3.2rem}
   .s2 figcaption{text-align:left}
   .svc{grid-template-columns:1fr}
@@ -323,37 +331,37 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
       <h2 id="viewer-title" class="reveal" style="--d:.08s">천천히, 돌려 보십시오.</h2>
     </div>
     <div class="gallery reveal" id="gallery">
-      <div class="gallery-stage" id="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="오투조이 실제 제품 사진 — 좌우로 드래그하여 둘러보기">
-        <figure class="slide" data-cap="카멜레온 — 정면">
-          <img src="assets/gallery/chameleon-front.jpg" width="770" height="640" alt="카멜레온 챔버 정면 — 스모크 글래스 캐노피와 조작부" draggable="false">
+      <div class="gallery-stage" id="gallery-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="오투조이 실제 제품 사진 — 좌우로 드래그하거나 화살표로 돌려 보기">
+        <figure class="slide is-active" data-cap="카멜레온 — 정면">
+          <img src="assets/gallery/chameleon-front.jpg" width="654" height="508" alt="카멜레온 챔버 정면 — 스모크 글래스 캐노피와 조작부" draggable="false" decoding="async">
         </figure>
         <figure class="slide" data-cap="카멜레온 — 측면">
-          <img src="assets/gallery/chameleon-side.jpg" width="660" height="640" alt="카멜레온 챔버 측면 — 샴페인 샌드 바디" draggable="false" loading="lazy">
+          <img src="assets/gallery/chameleon-side.jpg" width="574" height="486" alt="카멜레온 챔버 측면 — 컨트롤 패널이 있는 샴페인 샌드 바디" draggable="false" decoding="async">
         </figure>
-        <figure class="slide" data-cap="카멜레온 — 캐노피 디테일">
-          <img src="assets/gallery/chameleon-detail.jpg" width="940" height="390" alt="카멜레온 캐노피와 조작부 근접 사진" draggable="false" loading="lazy">
+        <figure class="slide" data-cap="캐노피 디테일">
+          <img src="assets/gallery/canopy.jpg" width="940" height="390" alt="카멜레온 캐노피와 조작부 근접 사진" draggable="false" decoding="async">
+        </figure>
+        <figure class="slide" data-cap="오투조이 — 라운지">
+          <img src="assets/gallery/lounge.jpg" width="790" height="400" alt="화이트 오투조이 챔버 — 캐노피와 O2JOY 패널" draggable="false" decoding="async">
         </figure>
         <figure class="slide" data-cap="오투조이 — 스튜디오">
-          <img src="assets/gallery/studio.jpg" width="1600" height="745" alt="라운지 공간에 놓인 오투조이" draggable="false" loading="lazy">
-        </figure>
-        <figure class="slide" data-cap="오투조이 — 도어 디테일">
-          <img src="assets/gallery/door.jpg" width="940" height="390" alt="오투조이 도어와 환기 구조 근접 사진" draggable="false" loading="lazy">
+          <img src="assets/gallery/studio.jpg" width="1600" height="745" alt="라운지 공간에 놓인 오투조이" draggable="false" decoding="async">
         </figure>
         <figure class="slide" data-cap="카멜레온 — 열 가지 피니시">
-          <img src="assets/gallery/colors.jpg" width="1800" height="387" alt="카멜레온 챔버 10가지 컬러" draggable="false" loading="lazy">
+          <img src="assets/gallery/finishes.jpg" width="1304" height="558" alt="카멜레온 챔버 열 가지 피니시 색상표" draggable="false" decoding="async">
         </figure>
+        <button class="gallery-arrow prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="gallery-arrow next" type="button" aria-label="다음 사진">›</button>
+        <div class="gallery-meta">
+          <span class="gallery-count"><span id="gallery-count">01</span> <span class="total">/ <span id="gallery-total">06</span></span></span>
+          <span class="gallery-cap" id="gallery-cap">카멜레온 — 정면</span>
+        </div>
       </div>
-      <button class="gallery-arrow prev" type="button" aria-label="이전 사진">‹</button>
-      <button class="gallery-arrow next" type="button" aria-label="다음 사진">›</button>
-      <div class="gallery-meta">
-        <span class="gallery-count" id="gallery-count">01</span>
-        <span>/ 06</span>
-        <span class="gallery-cap" id="gallery-cap">카멜레온 — 정면</span>
+      <div class="gallery-bar">
+        <div class="gallery-dots" id="gallery-dots" role="group" aria-label="사진 선택"></div>
+        <button class="gallery-toggle" id="gallery-toggle" type="button" aria-pressed="true" aria-label="자동 회전 일시정지"><span class="ico" aria-hidden="true">❚❚</span><span class="label">일시정지</span></button>
       </div>
-    </div>
-    <div class="wrap gallery-bar">
-      <div class="gallery-dots" id="gallery-dots" role="group" aria-label="사진 선택"></div>
-      <p class="gallery-hint">드래그 · 스와이프로 둘러보기</p>
+      <p class="gallery-hint">← 좌우로 밀어 돌려 보세요 · 화살표 버튼으로도 넘길 수 있어요 →</p>
     </div>
     <div class="wrap"><p class="viewer-note">* 실제 오투조이 제품 사진 · 상세 사양은 상담 시 안내드립니다.</p></div>
   </section>
@@ -382,7 +390,7 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
     </svg>
     <div class="wrap">
       <p class="index reveal">03</p>
-      <h2 id="snoise-title" class="reveal" style="--d:.08s">밤에 하려는데 소음이 있나요?</h2>
+      <h2 id="snoise-title" class="reveal" style="--d:.08s">밤에 사용하려는데 소음이 있나요?</h2>
       <p class="sub reveal" style="--d:.18s">늦은 시간의 휴식까지 생각한 정숙한 운영 환경.</p>
       <p class="note reveal" style="--d:.28s">상세 소음 수준은 문의 시 안내드립니다.</p>
     </div>
