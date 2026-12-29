@@ -82,15 +82,15 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
 
 /* ---------- 01 hero ---------- */
 .hero{background:var(--deep);color:#f2ede3;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.hero-copy{text-align:center;padding:clamp(8.5rem,20vh,13rem) var(--pad) clamp(2.4rem,5vh,3.6rem)}
+.hero-copy{text-align:center;padding:clamp(7.5rem,16vh,10rem) var(--pad) clamp(2rem,4vh,3rem)}
 .hero h1{font-weight:200;font-size:clamp(2.55rem,6.6vw,5.8rem);letter-spacing:-.02em;line-height:1.14;margin-top:clamp(1.4rem,3vh,2rem)}
 .hero .sub{color:#d6cfc0}
 .hero-media{margin-top:auto;width:100%}
 .hero-media picture{display:block}
 .hero-media img{
-  width:100%;aspect-ratio:1344/756;object-fit:cover;object-position:50% 60%;
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
-  mask-image:linear-gradient(to bottom, transparent 0%, #000 22%);
+  width:100%;height:clamp(300px,44vh,470px);object-fit:cover;object-position:50% 80%;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 15%);
+  mask-image:linear-gradient(to bottom, transparent 0%, #000 15%);
   filter:saturate(.96) brightness(.97) contrast(1.02);
 }
 
@@ -265,7 +265,7 @@ h2{font-weight:200;font-size:clamp(2rem,4.4vw,4rem);letter-spacing:-.01em;line-h
   .nav.scrolled{padding-top:.9rem;padding-bottom:.9rem}
   .brand{letter-spacing:.38em}
   .hero-copy{padding-top:clamp(7.5rem,20vh,10rem);padding-bottom:clamp(2.2rem,5vh,3rem)}
-  .hero-media img{aspect-ratio:4/3;object-position:50% 64%}
+  .hero-media img{height:auto;aspect-ratio:4/3;object-position:50% 64%}
   .gallery-stage{height:clamp(300px,48vh,420px)}
   .slide{padding:1.2rem 1.2rem 2.5rem}
   .gallery-arrow{width:36px;height:36px;font-size:1rem}
