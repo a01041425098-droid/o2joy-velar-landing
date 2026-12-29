@@ -22,14 +22,23 @@
 - 연락처 3종만 표기: 대전광역시 대덕구 벚꽃길 116-1 / 1522-1506 / a01041425098@gmail.com
 
 ## 이미지 출처·교체 안내
-- **실제 제품 사진으로 교체 가능** — 현재 `assets/` 4장은 세보에너지 공식 홈페이지(`repo-saeboenergy/assets`)에서 가져온 자사 오투조이 공식 이미지입니다.
-  - `hero.jpg` ← 2026-12-18-o2joy-capsule-hero.jpg
-  - `door.jpg` ← o2joy-door.jpg
-  - `panel.jpg` ← 2026-12-18-o2joy-control-panel.jpg
-  - `studio.jpg` ← 2026-12-18-o2joy-capsule-studio.jpg
-- 타사(레인지로버 등) 사진·로고·문구 0건. 새 공식 컷이 나오면 같은 파일명으로 덮어쓰면 됩니다.
+- **연출용 이미지 — 실제 제품 사진으로 교체 가능**
+  - `assets/hero-art.webp` / `hero-art.jpg` ← `downloads/o2joy-velar-2026-12-29/o2joy-velar-hero-art.png` (벨라 감성 샴페인-샌드 갤러리 연출 이미지 · 글자/로고 0건). 실물 사진이 나오면 같은 파일명으로 덮어쓰면 됩니다.
+  - `assets/gallery/*` 6장은 세보에너지 공식 오투조이·카멜레온 실물 사진입니다.
+    - `chameleon-front.jpg` / `chameleon-side.jpg` ← o2joyglobal `product-chameleon.jpg` 크롭
+    - `chameleon-detail.jpg` ← o2joyglobal `product-ioxy.jpg`
+    - `studio.jpg` ← o2joyglobal `hero-o2joy-studio.jpg`
+    - `door.jpg` ← `o2joy-door.jpg`
+    - `colors.jpg` ← `o2joy-colors.jpg` (카멜레온 10색)
+  - 본문 그림: `door.jpg` ← o2joy-door.jpg, `panel.jpg` ← 2026-12-18-o2joy-control-panel.jpg, `studio.jpg` ← 2026-12-18-o2joy-capsule-studio.jpg
+- 타사(레인지로버 등) 사진·로고·문구 0건.
 - 가격 숫자·미확인 수치(소비전력·dB·온도·압력·치수·무게·금액·주기) 0건. 1.3 ATA만 표기.
 - 중고 매입가·환급률·보장 문구 0건. 특허·실용신안 출원 건수, 재무·매출·자산 수치 0건.
+
+## 360° 갤러리 (1장면 히어로 바로 아래)
+- 실물 사진 6장(정면 → 측면 → 캐노피 디테일 → 스튜디오 → 도어 → 10가지 피니시)을 **드래그/스와이프로 스크러빙**하는 미니멀 갤러리. 화살표·도트·←→ 키, 첫 조작 전까지 4.2초 간격 자동 전환.
+- 억지 3D 도형은 제거하고 실물 사진만 사용. 하단에 `* 실제 오투조이 제품 사진 · 상세 사양은 상담 시 안내드립니다.` 표기.
+- 배경 다크 차콜 `#1c1b18 ~ #2d2b27` — 흰 제목 `천천히, 돌려 보십시오.` 가독성 확보.
 
 ## 디자인
 - 샴페인/샌드 `#f3efe8` `#e9e3d8` `#f7f4ee` + 차콜 `#181715`, 1px 헤어라인, 얇은 Noto Sans KR(200/300).
